@@ -13,16 +13,8 @@ def fetch_and_store_books(api_url: str = API_URL, db_path: str = DB_PATH) -> Non
     books = payload.get("books", payload if isinstance(payload, list) else [])
 
     with sqlite3.connect(db_path) as conn:
-        conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS books (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
-                author TEXT NOT NULL,
-                publication_year INTEGER
-            )
-            """
-        )
+        query = "CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, author TEXT NOT NULL, publication_year INTEGER)"
+        conn.execute(query)
         rows = [
             (
                 str(b.get("title", "")).strip(),
