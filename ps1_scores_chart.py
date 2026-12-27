@@ -5,9 +5,7 @@ import matplotlib.pyplot as plt
 SCORES_API_URL = "https://example.org/api/scores"
 
 
-def plot_student_scores(
-    api_url: str = SCORES_API_URL, out_path: str = "student_scores.png"
-) -> float:
+def plot_student_scores(api_url: str = SCORES_API_URL, out_path: str = "student_scores.png") -> float:
     with urllib.request.urlopen(api_url, timeout=10) as resp:
         records = json.loads(resp.read().decode("utf-8"))
 
